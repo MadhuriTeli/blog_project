@@ -1,6 +1,6 @@
 # Postly — React + FastAPI
 
-Postly is a single-page React application backed by a versioned FastAPI JSON API. **React owns all browser-facing application UI. FastAPI does not render application pages or use Jinja templates.** Transactional password-reset email HTML is rendered by the mail service with escaped values; there is no `templates/` directory or Jinja dependency in application code.
+Postly is a single-page React application backed by a versioned FastAPI JSON API.Transactional password-reset email HTML is rendered by the mail service with escaped values.
 
 ## Architecture
 
@@ -43,6 +43,11 @@ Prerequisites: Python 3.12+, `uv`, Node.js 22.12+, npm 10.8+, and PostgreSQL.
 
 1. Create a local `.env` from `.env.example` and configure `DATABASE_URL`, `SECRET_KEY`, `S3_BUCKET_NAME`, and mail settings.
 2. Install backend dependencies and apply migrations:
+
+
+
+docker compose --env-file .env -f infrastructure/docker-compose.yml <command>. 
+
 
 ```bash
 uv sync
@@ -114,3 +119,33 @@ cd .. && uv run alembic heads
 For a separate frontend/API origin, set `CORS_ORIGINS` to a JSON array of exact trusted origins; leave it empty for same-origin deployments. Set `FORWARDED_ALLOW_IPS` to the trusted reverse-proxy IP(s) when TLS is terminated upstream.
 
 Before public production exposure: use HTTPS and managed secrets; configure rate limiting for login/reset endpoints at the edge; review JWT browser storage and migrate to secure HttpOnly cookies plus CSRF protection; configure SMTP and S3 least-privilege policies; set up backups/restore tests, centralized logs, metrics, error reporting, and vulnerability scanning. The current architecture provides separation of concerns and container/CI foundations, but these operational controls still need environment-specific setup.
+
+
+
+
+
+
+# 1. Clone repository
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd blog_project
+
+# 2. Configure environment
+cp .env.example .env
+nano .env
+
+# 3. Install backend dependencies
+uv sync
+
+# 4. Start PostgreSQL
+docker compose --env-file .env -f infrastructure/docker-compose.yml up -d db
+
+# 5. Apply migrations
+uv run alembic upgrade head
+
+# 6. Start backend (keep this terminal running)
+uv run uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8000
+
+# 7. In a second terminal, start frontend
+cd blog_project/frontend
+npm ci
+npm run dev
