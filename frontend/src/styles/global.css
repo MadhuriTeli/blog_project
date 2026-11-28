@@ -4,7 +4,7 @@
   --bg-base: #0b0f12;
   --bg-surface: #12191e;
   --bg-elevated: #192229;
-  --text-primary: #e7edf0;
+  --text-primary: #a71717;
   --text-muted: #91a0a8;
   --accent-primary: #c5f36b;
   --border-default: #29363e;
@@ -102,7 +102,7 @@
   --legacy-7a8580: var(--text-muted);
   --legacy-46514b: var(--text-muted);
   --legacy-a83e34: var(--state-error);
-  --legacy-b83d32: var(--state-error);
+  --legacy-b83d32: var(--text-primary);
   --legacy-0005: var(--border-default);
   --legacy-fff: var(--bg-surface);
 }
@@ -447,6 +447,7 @@ button {
   width: 100%;
   font-size: 12px;
   background: transparent;
+  border-color: #8fda9a;
 }
 .post-grid {
   display: grid;
@@ -596,7 +597,7 @@ button {
 }
 .field {
   width: 100%;
-  border: 1px solid var(--legacy-e0e4dc);
+  border: 1px solid var(--text-muted);
   background: var(--legacy-fff);
   padding: 13px 14px;
   font-size: 12px;

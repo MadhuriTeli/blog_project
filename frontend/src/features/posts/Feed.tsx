@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, PenLine, Search } from "lucide-react";
+import { ArrowRight, BookOpen, PenLine, Search, Plus, X } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
 import { dateLabel } from "../../services/api";
 import type { Post, Page } from "../../types";
