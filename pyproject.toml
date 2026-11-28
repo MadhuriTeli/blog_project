@@ -1,19 +1,40 @@
 [project]
-name = "blog-project"
+name = "fastapi-blog"
 version = "0.1.0"
-description = "Add your description here"
+description = "Production-oriented FastAPI and React community journal"
 readme = "README.md"
-authors = [
-    { name = "MadhuriTeli", email = "madhuriteli07@gmail.com" }
-]
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 dependencies = [
-    "fastapi[standard]>=0.165.0",
+    "aiosmtplib>=5.1.0",
+    "aiosqlite>=0.22.1",
+    "alembic>=1.18.4",
+    "boto3>=1.42.83",
+    "fastapi[standard]>=0.128.0",
+    "greenlet>=3.3.0",
+    "pillow>=12.1.1",
+    "psycopg[binary]>=3.3.3",
+    "pwdlib[argon2]>=0.3.0",
+    "pydantic-settings>=2.12.0",
+    "pyjwt>=2.10.1",
+    "sqlalchemy>=2.0.45",
 ]
 
-[project.scripts]
-blog-project = "blog_project:main"
+[dependency-groups]
+dev = [
+    "moto[s3]>=5.1.22",
+    "pytest>=9.0.3",
+]
 
-[build-system]
-requires = ["uv_build>=0.12.10,<0.13.0"]
-build-backend = "uv_build"
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.uv]
+package = false
